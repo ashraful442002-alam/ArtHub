@@ -1,4 +1,4 @@
-const authorize = (...allowedRoles) => {
+const authorizeRoles = (...allowedRoles) => {
   return (req, res, next) => {
     if (!req.user) {
       return res.status(401).json({
@@ -6,6 +6,10 @@ const authorize = (...allowedRoles) => {
         message: "Authentication required",
       });
     }
+
+    console.log("Logged in user:", req.user.email);
+    console.log("User role:", req.user.role);
+    console.log("Allowed roles:", allowedRoles);
 
     if (!allowedRoles.includes(req.user.role)) {
       return res.status(403).json({
@@ -18,4 +22,4 @@ const authorize = (...allowedRoles) => {
   };
 };
 
-module.exports = authorize;
+module.exports = authorizeRoles;

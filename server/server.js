@@ -9,6 +9,7 @@ const {
 } = require("./src/middleware/error.middleware");
 
 const authRoutes = require("./src/routes/auth.routes");
+const artworkRoutes = require("./src/routes/artwork.routes");
 
 const app = express();
 
@@ -22,6 +23,7 @@ app.use(
 
 app.use(express.json());
 app.use("/api/auth", authRoutes);
+app.use("/api/artworks", artworkRoutes);
 
 app.get("/", (req, res) => {
   res.json({
