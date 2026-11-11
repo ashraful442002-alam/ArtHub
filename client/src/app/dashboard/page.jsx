@@ -14,6 +14,7 @@ export default function DashboardPage() {
   const [artworks, setArtworks] = useState([]);
   const [artworksLoading, setArtworksLoading] = useState(false);
   const [error, setError] = useState("");
+  const [deletingId, setDeletingId] = useState(null);
 
   useEffect(() => {
     if (!loading && !isAuthenticated) {
@@ -54,6 +55,46 @@ export default function DashboardPage() {
 
     fetchMyArtworks();
   }, [user, token]);
+
+  const handleDeleteArtwork = async (artworkId) => {
+    const confirmed = window.confirm(
+      "Are you sure you want to delete this artwork?"
+    );
+
+    if (!confirmed) return;
+
+    try {
+      setDeletingId(artworkId);
+
+      const API_URL =
+        process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
+
+      const response = await fetch(
+        `${API_URL}/api/artworks/${artworkId}`,
+        {
+          method: "DELETE",
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.message || "Failed to delete artwork");
+      }
+
+      setArtworks((prev) =>
+        prev.filter((artwork) => artwork._id !== artworkId)
+      );
+
+    } catch (err) {
+      alert(err.message);
+    } finally {
+      setDeletingId(null);
+    }
+  };
 
   if (loading || !isAuthenticated || !user) {
     return (
@@ -151,12 +192,31 @@ export default function DashboardPage() {
                             ${artwork.price}
                           </p>
 
-                          <Link
-                            href={`/artworks/${artwork._id}`}
-                            className="mt-4 inline-block text-blue-600 hover:underline"
-                          >
-                            View Artwork →
-                          </Link>
+
+
+
+                          <div className="mt-4 flex items-center justify-between gap-2">
+                            <Link
+                              href={`/artworks/${artwork._id}`}
+                              className="mt-4 inline-block text-blue-600 hover:underline"
+                            >
+                              View Artwork →
+                            </Link>
+                            <Link
+                              href={`/dashboard/artworks/${artwork._id}/edit`}
+                              className="inline-block rounded-lg bg-blue-600 px-4 py-2 text-white hover:bg-blue-700"
+                            >
+                              Edit Artwork
+                            </Link>
+                            <button
+                              onClick={() => handleDeleteArtwork(artwork._id)}
+                              disabled={deletingId === artwork._id}
+                              className="rounded-lg bg-red-600 px-4 py-2 text-white hover:bg-red-700 disabled:opacity-50"
+                            >
+                              {deletingId === artwork._id ? "Deleting..." : "Delete"}
+                            </button>
+
+                          </div>
                         </div>
                       </article>
                     ))}
