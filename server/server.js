@@ -10,6 +10,11 @@ const {
 
 const authRoutes = require("./src/routes/auth.routes");
 const artworkRoutes = require("./src/routes/artwork.routes");
+const purchaseRoutes = require("./src/routes/purchase.routes");
+const stripeRoutes = require("./src/routes/stripe.routes");
+const {
+  handleStripeWebhook,
+} = require("./src/controllers/stripe.controller");
 
 const app = express();
 
@@ -21,9 +26,18 @@ app.use(
   })
 );
 
+app.post(
+  "/api/stripe/webhook",
+  express.raw({ type: "application/json" }),
+  handleStripeWebhook
+);
+
 app.use(express.json());
+
 app.use("/api/auth", authRoutes);
 app.use("/api/artworks", artworkRoutes);
+app.use("/api/purchases", purchaseRoutes);
+app.use("/api/stripe", stripeRoutes);
 
 app.get("/", (req, res) => {
   res.json({

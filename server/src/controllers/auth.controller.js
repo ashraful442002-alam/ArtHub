@@ -155,7 +155,7 @@ const getMe = async (req, res, next) => {
         photoURL: req.user.photoURL,
         role: req.user.role,
         subscriptionTier: req.user.subscriptionTier,
-        purchaseCount: req.user.purchaseCount,
+        purchasesCount: req.user.purchasesCount,
       },
     });
   } catch (error) {
@@ -167,4 +167,5 @@ module.exports = {
   register,
   login,
   getMe,
+  generateToken,
 };

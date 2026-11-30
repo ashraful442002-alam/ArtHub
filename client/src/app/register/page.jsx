@@ -1,10 +1,12 @@
-
 "use client";
 
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useAuth } from "@/context/AuthContext";
+
+const API_URL =
+  process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
 
 export default function RegisterPage() {
     const router = useRouter();
@@ -44,7 +46,7 @@ export default function RegisterPage() {
 
         try {
             const response = await fetch(
-                `${process.env.NEXT_PUBLIC_API_URL}/api/auth/register`,
+                `${API_URL}/api/auth/register`,
                 {
                     method: "POST",
                     headers: {

@@ -1,7 +1,9 @@
 
 const { OAuth2Client } = require("google-auth-library");
 const User = require("../models/User");
-const jwt = require("jsonwebtoken");
+const {
+  generateToken,
+} = require("./auth.controller");
 
 const googleClient = new OAuth2Client(
   process.env.GOOGLE_CLIENT_ID
@@ -59,11 +61,7 @@ const googleLogin = async (req, res, next) => {
       });
     }
 
-    const token = jwt.sign(
-      { userId: user._id },
-      process.env.JWT_SECRET,
-      { expiresIn: "7d" }
-    );
+    const token = generateToken(user._id);
 
     return res.status(200).json({
       success: true,

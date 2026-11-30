@@ -1,10 +1,12 @@
-
 "use client";
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { GoogleLogin } from "@react-oauth/google";
 import { useAuth } from "@/context/AuthContext";
+
+const API_URL =
+  process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
 
 export default function GoogleLoginButton() {
   const [message, setMessage] = useState("");
@@ -16,7 +18,7 @@ export default function GoogleLoginButton() {
       setMessage("Signing in with Google...");
 
       const response = await fetch(
-        `${process.env.NEXT_PUBLIC_API_URL}/api/auth/google`,
+        `${API_URL}/api/auth/google`,
         {
           method: "POST",
           headers: {

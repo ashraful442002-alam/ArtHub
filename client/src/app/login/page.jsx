@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState, useEffect } from "react";
@@ -6,6 +5,9 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useAuth } from "@/context/AuthContext";
 import GoogleLoginButton from "@/components/GoogleLoginButton";
+
+const API_URL =
+  process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
 
 export default function LoginPage() {
     const router = useRouter();
@@ -29,7 +31,7 @@ export default function LoginPage() {
 
         try {
             const response = await fetch(
-                `${process.env.NEXT_PUBLIC_API_URL}/api/auth/login`,
+                `${API_URL}/api/auth/login`,
                 {
                     method: "POST",
                     headers: {
@@ -158,7 +160,7 @@ export default function LoginPage() {
 
                 {/* Register Link */}
                 <p className="mt-6 text-center text-sm text-slate-600">
-                    Don't have an account?{" "}
+                    Don&apos;t have an account?{" "}
                     <Link
                         href="/register"
                         className="font-semibold text-indigo-600 transition-colors hover:text-indigo-700 hover:underline"

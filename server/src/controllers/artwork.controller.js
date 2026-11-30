@@ -207,14 +207,52 @@ const getAllArtworks = async (req, res) => {
 
     const skip = (page - 1) * limit;
 
-    // Only show published artworks
+    const escapeRegex = (value) =>
+      String(value).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
     const filter = {
       isPublished: true,
     };
 
+    const search = typeof req.query.search === "string"
+      ? req.query.search.trim()
+      : "";
+
+    if (search) {
+      const pattern = escapeRegex(search);
+
+      filter.$or = [
+        { title: { $regex: pattern, $options: "i" } },
+        { description: { $regex: pattern, $options: "i" } },
+      ];
+    }
+
+    const category = typeof req.query.category === "string"
+      ? req.query.category.trim()
+      : "";
+
+    if (category && category !== "All") {
+      filter.category = category;
+    }
+
+    const sortOptions = {
+      default: { createdAt: -1 },
+      newest: { createdAt: -1 },
+      "low-to-high": { price: 1 },
+      "high-to-low": { price: -1 },
+    };
+
+    const sortKey =
+      typeof req.query.sort === "string" &&
+      Object.prototype.hasOwnProperty.call(sortOptions, req.query.sort)
+        ? req.query.sort
+        : "default";
+
+    const sortBy = sortOptions[sortKey];
+
     const [artworks, totalArtworks] = await Promise.all([
       Artwork.find(filter)
-        .sort({ createdAt: -1 })
+        .sort(sortBy)
         .skip(skip)
         .limit(limit),
       Artwork.countDocuments(filter),

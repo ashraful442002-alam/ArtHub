@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -6,6 +5,9 @@ import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import { useAuth } from "@/context/AuthContext";
 import Navbar from "@/components/Navbar";
+
+const API_URL =
+  process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
 
 export default function EditArtworkPage() {
   const { id } = useParams();
@@ -30,8 +32,7 @@ export default function EditArtworkPage() {
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
 
-  const API_URL =
-    process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
+  const canEdit = Boolean(id && token && user);
 
   // Input styles
   const inputClass =
@@ -42,12 +43,7 @@ export default function EditArtworkPage() {
 
   // Fetch existing artwork
   useEffect(() => {
-    if (loading) return;
-
-    if (!id || !token || !user) {
-      setFetching(false);
-      return;
-    }
+    if (loading || !canEdit) return;
 
     const fetchArtwork = async () => {
       try {
@@ -87,7 +83,7 @@ export default function EditArtworkPage() {
     };
 
     fetchArtwork();
-  }, [id, token, user, loading, API_URL]);
+  }, [id, token, user, loading, canEdit]);
 
   // Handle input changes
   const handleChange = (e) => {
@@ -265,7 +261,7 @@ export default function EditArtworkPage() {
   };
 
   // Loading state
-  if (loading || fetching) {
+  if (loading || (fetching && canEdit)) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-gray-50">
         <div className="text-center">
@@ -523,10 +519,13 @@ export default function EditArtworkPage() {
                       </option>
 
                       <option value="Nature">Nature</option>
-                      <option value="Digital Art">Digital Art</option>
-                      <option value="Painting">Painting</option>
-                      <option value="Photography">Photography</option>
+                      <option value="Portrait">Portrait</option>
                       <option value="Abstract">Abstract</option>
+                      <option value="Photography">Photography</option>
+                      <option value="Digital Art">Digital Art</option>
+                      <option value="Traditional Art">
+                        Traditional Art
+                      </option>
                       <option value="Other">Other</option>
                     </select>
                   </div>

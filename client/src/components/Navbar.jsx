@@ -1,6 +1,6 @@
-
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useAuth } from "@/context/AuthContext";
 
@@ -19,9 +19,12 @@ export default function Navbar() {
             <>
               <div className="flex items-center gap-3">
                 {user.photoURL && (
-                  <img
+                  <Image
                     src={user.photoURL}
                     alt="Profile"
+                    width={40}
+                    height={40}
+                    unoptimized
                     className="h-10 w-10 rounded-full object-cover"
                   />
                 )}

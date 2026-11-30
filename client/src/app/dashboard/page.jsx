@@ -2,10 +2,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useAuth } from "@/context/AuthContext";
 import Navbar from "@/components/Navbar";
+
+const API_URL =
+  process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
 
 export default function DashboardPage() {
   const router = useRouter();
@@ -29,9 +33,6 @@ export default function DashboardPage() {
       try {
         setArtworksLoading(true);
         setError("");
-
-        const API_URL =
-          process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
 
         const response = await fetch(`${API_URL}/api/artworks/my`, {
           headers: {
@@ -65,9 +66,6 @@ export default function DashboardPage() {
 
     try {
       setDeletingId(artworkId);
-
-      const API_URL =
-        process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
 
       const response = await fetch(
         `${API_URL}/api/artworks/${artworkId}`,
@@ -126,6 +124,22 @@ export default function DashboardPage() {
               <p className="mt-2 text-zinc-600">
                 Explore artworks and manage your purchases.
               </p>
+
+              <div className="mt-5 flex flex-wrap gap-3">
+                <Link
+                  href="/artworks"
+                  className="rounded-lg border border-zinc-200 px-4 py-2 text-sm font-medium text-zinc-700 hover:bg-zinc-50"
+                >
+                  Explore Artworks
+                </Link>
+
+                <Link
+                  href="/dashboard/purchases"
+                  className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700"
+                >
+                  My Purchases
+                </Link>
+              </div>
             </section>
           )}
 
@@ -163,7 +177,7 @@ export default function DashboardPage() {
                 ) : artworks.length === 0 ? (
                   <div className="rounded-xl border bg-white p-8 text-center">
                     <p className="text-zinc-600">
-                      You haven't uploaded any artworks yet.
+                      You haven&apos;t uploaded any artworks yet.
                     </p>
                   </div>
                 ) : (
@@ -173,11 +187,16 @@ export default function DashboardPage() {
                         key={artwork._id}
                         className="overflow-hidden rounded-xl border bg-white shadow-sm"
                       >
-                        <img
-                          src={artwork.imageURL}
-                          alt={artwork.title}
-                          className="h-56 w-full object-cover"
-                        />
+                        <div className="relative h-56 w-full">
+                          <Image
+                            src={artwork.imageURL}
+                            alt={artwork.title}
+                            fill
+                            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                            unoptimized
+                            className="object-cover"
+                          />
+                        </div>
 
                         <div className="p-5">
                           <h3 className="text-lg font-semibold text-zinc-900">
@@ -189,11 +208,8 @@ export default function DashboardPage() {
                           </p>
 
                           <p className="mt-3 font-bold text-blue-600">
-                            ${artwork.price}
+                            ${Number(artwork.price).toFixed(2)}
                           </p>
-
-
-
 
                           <div className="mt-4 flex items-center justify-between gap-2">
                             <Link

@@ -1,7 +1,7 @@
-
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import {
@@ -19,6 +19,9 @@ import {
 
 import { useAuth } from "@/context/AuthContext";
 import Navbar from "@/components/Navbar";
+
+const API_URL =
+  process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
 
 export default function CreateArtworkPage() {
   const router = useRouter();
@@ -69,9 +72,6 @@ export default function CreateArtworkPage() {
 
     try {
       setSubmitting(true);
-
-      const API_URL =
-        process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
 
       const response = await fetch(`${API_URL}/api/artworks`, {
         method: "POST",
@@ -286,16 +286,13 @@ export default function CreateArtworkPage() {
                         IMAGE PREVIEW
                       </p>
 
-                      <img
+                      <Image
                         src={formData.imageURL}
                         alt="Artwork preview"
+                        width={800}
+                        height={600}
+                        unoptimized
                         className="max-h-64 w-full rounded-lg object-contain"
-                        onError={(e) => {
-                          e.currentTarget.style.display = "none";
-                        }}
-                        onLoad={(e) => {
-                          e.currentTarget.style.display = "block";
-                        }}
                       />
                     </div>
                   )}

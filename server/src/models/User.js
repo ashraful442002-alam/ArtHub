@@ -1,5 +1,6 @@
 const mongoose = require("mongoose");
 
+
 const userSchema = new mongoose.Schema(
     {
         name :{
@@ -53,6 +54,19 @@ const userSchema = new mongoose.Schema(
         default: 0,
         min: 0,
     },
+    purchasePeriodStart: {
+    type: Date,
+    default: Date.now,
+},
+
+purchasePeriodEnd: {
+    type: Date,
+    default: () => {
+        const date = new Date();
+        date.setMonth(date.getMonth() + 1);
+        return date;
+    },
+},
 
     wishlist: [{
         type: mongoose.Schema.Types.ObjectId,

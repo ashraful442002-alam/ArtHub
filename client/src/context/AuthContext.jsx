@@ -1,4 +1,3 @@
-
 "use client";
 
 import {
@@ -7,6 +6,9 @@ import {
   useEffect,
   useState,
 } from "react";
+
+const API_URL =
+  process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
 
 const AuthContext = createContext(null);
 
@@ -27,7 +29,7 @@ export function AuthProvider({ children }) {
 
       try {
         const response = await fetch(
-          `${process.env.NEXT_PUBLIC_API_URL}/api/auth/me`,
+          `${API_URL}/api/auth/me`,
           {
             headers: {
               Authorization: `Bearer ${savedToken}`,
